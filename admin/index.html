@@ -10,9 +10,9 @@
 <form id="loginForm"><label for="username">Identifiant</label><input id="username" name="username" autocomplete="username" required><label for="password">Mot de passe</label><input id="password" name="password" type="password" autocomplete="current-password" required><button id="submit" type="submit">Se connecter</button></form><p id="message" role="alert" aria-live="polite"></p><a class="back" href="../index.html">← Retour au site</a></main>
 <script>
 const form=document.getElementById("loginForm"),button=document.getElementById("submit"),message=document.getElementById("message");
-fetch("/api/session").then(r=>{if(r.ok)location.replace("dashboard.html")}).catch(()=>{});
+fetch("/api/session").then(r=>{if(r.ok)location.replace("/admin/dashboard.html")}).catch(()=>{});
 form.addEventListener("submit",async event=>{event.preventDefault();message.textContent="";button.disabled=true;button.textContent="Connexion…";
-try{const response=await fetch("/api/session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:document.getElementById("username").value.trim(),password:document.getElementById("password").value})});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Connexion refusée");location.replace("dashboard.html")}
+try{const response=await fetch("/api/session",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:document.getElementById("username").value.trim(),password:document.getElementById("password").value})});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.error||"Connexion refusée");location.replace("/admin/dashboard.html")}
 catch(error){message.textContent=error.message||"Impossible de contacter le serveur."}
 finally{button.disabled=false;button.textContent="Se connecter"}});
 </script></body></html>
