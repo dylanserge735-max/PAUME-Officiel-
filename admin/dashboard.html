@@ -1,212 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Tableau de bord — PAUME</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      background: #f4f7fb;
-      color: #222;
-    }
-
-    header {
-      background: #0057a8;
-      color: white;
-      padding: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    header h1 {
-      font-size: 22px;
-    }
-
-    .logout {
-      background: white;
-      color: #0057a8;
-      border: none;
-      padding: 10px 15px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 30px auto;
-      padding: 0 20px;
-    }
-
-    .welcome {
-      margin-bottom: 25px;
-    }
-
-    .welcome h2 {
-      color: #0057a8;
-      margin-bottom: 8px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: white;
-      border-radius: 15px;
-      padding: 25px;
-      box-shadow: 0 5px 18px rgba(0,0,0,0.08);
-    }
-
-    .card h3 {
-      color: #0057a8;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: #666;
-      line-height: 1.5;
-    }
-
-    .actions {
-      margin-top: 30px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-    }
-
-    .action {
-      background: white;
-      border: 2px solid #0057a8;
-      color: #0057a8;
-      padding: 18px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-weight: bold;
-      text-align: center;
-    }
-
-    .action:hover {
-      background: #0057a8;
-      color: white;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #777;
-    }
-  </style>
-</head>
-
-<body>
-
-<header>
-
-  <h1>Administration PAUME</h1>
-
-  <button class="logout" onclick="logout()">
-    Déconnexion
-  </button>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administration | PAUME</title>
+<style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#15233d;background:#f5f8fd;--blue:#0b46c1;--muted:#64718a;--line:#dfe7f3}*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}.bar{max-width:1180px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;color:var(--blue)}.brand small{display:block;color:var(--muted);font-weight:600}.button{border:0;border-radius:9px;background:var(--blue);color:#fff;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer}.button.secondary{background:#eef4ff;color:var(--blue)}.button.danger{background:#a51b26}.wrap{max-width:1180px;margin:32px auto;padding:0 24px}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.heading h1{margin:0;color:var(--blue);font-size:clamp(28px,4vw,40px)}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}.stat strong{display:block;font-size:26px;color:var(--blue)}.layout{display:grid;grid-template-columns:minmax(260px,.9fr) 1.4fr;gap:18px;align-items:start}.panel h2{font-size:19px;margin:0 0 16px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-weight:700}.field input,.field textarea,.field select{width:100%;padding:11px;border:1px solid #cbd6e7;border-radius:9px;font:inherit;background:#fff;color:inherit}.field textarea{min-height:118px;resize:vertical}.row{display:flex;gap:9px;flex-wrap:wrap}.list{display:grid;gap:10px}.item{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}.item h3{margin:0 0 4px;font-size:16px}.tag{display:inline-block;border-radius:99px;background:#eef4ff;padding:3px 8px;font-size:12px;color:var(--blue)}.item-actions{display:flex;gap:6px}.item-actions button{padding:8px 10px}.message{min-height:24px;color:var(--muted);margin:10px 0}.message.error{color:#a51b26}.empty{color:var(--muted);padding:22px;border:1px dashed var(--line);border-radius:12px;text-align:center}footer{max-width:1180px;margin:30px auto;padding:20px 24px;color:var(--muted)}@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column}.item{align-items:start;flex-direction:column}}
+</style></head><body>
+<header><div class="bar"><div class="brand">PAUME <small>Espace d’administration</small></div><div class="row"><span id="who" class="muted"></span><a class="button secondary" href="account.html">Mot de passe</a><button class="button secondary" id="logout">Déconnexion</button></div></div></header>
+<main class="wrap"><div class="heading"><div><h1>Tableau de bord</h1><p class="muted">Gère les contenus de PAUME depuis un seul espace.</p></div></div>
+<div class="stats"><div class="stat"><span class="muted">Actualités</span><strong id="count-actualite">0</strong></div><div class="stat"><span class="muted">Projets</span><strong id="count-projet">0</strong></div><div class="stat"><span class="muted">Médias</span><strong id="count-media">0</strong></div></div>
+<div class="layout"><section class="panel"><h2 id="form-title">Ajouter un contenu</h2><form id="editor"><input type="hidden" id="item-id"><div class="field"><label for="category">Catégorie</label><select id="category"><option value="actualite">Actualité</option><option value="projet">Projet</option><option value="media">Média</option></select></div><div class="field"><label for="title">Titre</label><input id="title" maxlength="200" required></div><div class="field"><label for="slug">Identifiant URL (facultatif)</label><input id="slug" maxlength="140" placeholder="généré depuis le titre"></div><div class="field"><label for="summary">Résumé</label><textarea id="summary" maxlength="20000"></textarea></div><div class="field"><label for="body">Contenu / description</label><textarea id="body" maxlength="20000"></textarea></div><div class="field"><label for="image">URL de l’image (facultatif)</label><input id="image" type="url" maxlength="20000" placeholder="https://…"></div><div class="field"><label for="status">Publication</label><select id="status"><option value="brouillon">Brouillon</option><option value="publie">Publié</option></select></div><div class="row"><button class="button" id="save" type="submit">Enregistrer</button><button class="button secondary" id="cancel" type="button" hidden>Annuler</button></div><p id="form-message" class="message" role="status" aria-live="polite"></p></form></section>
+<section class="panel"><h2>Contenus existants</h2><div class="field"><label for="filter">Afficher</label><select id="filter"><option value="tous">Toutes les catégories</option><option value="actualite">Actualités</option><option value="projet">Projets</option><option value="media">Médias</option></select></div><div id="items" class="list"></div><p id="list-message" class="message" role="status"></p></section></div></main><footer>PAUME — Pour Avoir Un Meilleur Environnement</footer>
 <script>
-  const adminUser = sessionStorage.getItem("paume_admin_user");
-
-  if (!adminUser) {
-    window.location.href = "index.html";
-  }
-</script>
-</header>
-
-<div class="container">
-
-  <div class="welcome">
-
-    <h2>Tableau de bord</h2>
-
-    <p>
-      Bienvenue dans l'espace d'administration du site officiel de PAUME.
-    </p>
-
-  </div>
-
-  <div class="cards">
-
-    <div class="card">
-      <h3>📰 Actualités</h3>
-      <p>
-        Ajouter, modifier et gérer les actualités de PAUME.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>📁 Projets</h3>
-      <p>
-        Gérer les projets et les activités réalisées par l'ONG.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>📸 Galerie</h3>
-      <p>
-        Ajouter et organiser les photos et vidéos des activités.
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>👥 Membres</h3>
-      <p>
-        Gérer les informations relatives aux membres de l'administration.
-      </p>
-    </div>
-
-  </div>
-
-  <div class="actions">
-
-    <div class="action">
-      ➕ Nouvelle actualité
-    </div>
-
-    <div class="action">
-      📁 Nouveau projet
-    </div>
-
-    <div class="action">
-      📸 Ajouter des médias
-    </div>
-
-    <div class="action">
-      ⚙️ Paramètres
-    </div>
-
-  </div>
-
-</div>
-
-<footer>
-  PAUME — Pour Avoir Un Meilleur Environnement
-</footer>
-
-<script>
-
-  function logout() {
-  sessionStorage.removeItem("paume_admin_user");
-  window.location.href = "index.html";
-  }
-
-</script>
-
-</body>
-</html>
+const state={items:[]},$=id=>document.getElementById(id),labels={actualite:"Actualité",projet:"Projet",media:"Média"},form=$("editor");
+async function request(url,options={}){const response=await fetch(url,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});let data={};try{data=await response.json()}catch{}if(response.status===401){location.replace("index.html");throw new Error("Session expirée")}if(!response.ok)throw new Error(data.error||"Une erreur est survenue");return data}
+function render(){const filter=$("filter").value,items=state.items.filter(item=>filter==="tous"||item.category===filter);for(const category of Object.keys(labels))$("count-"+category).textContent=state.items.filter(item=>item.category===category).length;const list=$("items");list.replaceChildren();if(!items.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Aucun contenu dans cette catégorie.";list.append(empty);return}
+for(const item of items){const row=document.createElement("article");row.className="item";const info=document.createElement("div"),title=document.createElement("h3"),meta=document.createElement("span");title.textContent=item.title;meta.className="tag";meta.textContent=labels[item.category]+" · "+(item.status==="publie"?"Publié":"Brouillon");info.append(title,meta);const actions=document.createElement("div");actions.className="item-actions";const edit=document.createElement("button");edit.type="button";edit.className="button secondary";edit.textContent="Modifier";edit.addEventListener("click",()=>editItem(item));const del=document.createElement("button");del.type="button";del.className="button danger";del.textContent="Supprimer";del.addEventListener("click",()=>deleteItem(item));actions.append(edit,del);row.append(info,actions);list.append(row)}}
+function editItem(item){$("item-id").value=item.id;$("category").value=item.category;$("title").value=item.title;$("slug").value=item.slug||"";$("summary").value=item.summary||"";$("body").value=item.body||"";$("image").value=item.image_url||"";$("status").value=item.status;$("form-title").textContent="Modifier le contenu";$("save").textContent="Mettre à jour";$("cancel").hidden=false;window.scrollTo({top:0,behavior:"smooth"})}
+function reset(){form.reset();$("item-id").value="";$("form-title").textContent="Ajouter un contenu";$("save").textContent="Enregistrer";$("cancel").hidden=true;$("form-message").textContent=""}
+async function load(){try{const data=await request("/api/admin-content");state.items=data.items||[];render()}catch(error){$("list-message").textContent=error.message;$("list-message").classList.add("error")}}
+form.addEventListener("submit",async event=>{event.preventDefault();$("form-message").textContent="Enregistrement…";$("form-message").classList.remove("error");const id=$("item-id").value;const payload={category:$("category").value,title:$("title").value.trim(),slug:$("slug").value.trim(),summary:$("summary").value,body:$("body").value,image_url:$("image").value.trim(),status:$("status").value};try{await request("/api/admin-content",{method:id?"PUT":"POST",body:JSON.stringify(id?{...payload,id}:payload)});reset();$("form-message").textContent="Contenu enregistré.";await load()}catch(error){$("form-message").textContent=error.message;$("form-message").classList.add("error")}});
+$("cancel").addEventListener("click",reset);$("filter").addEventListener("change",render);$("logout").addEventListener("click",async()=>{try{await fetch("/api/session",{method:"DELETE"})}finally{location.replace("index.html")}});
+(async()=>{try{const data=await request("/api/session");$("who").textContent=data.user.full_name||data.user.username;await load()}catch(error){$("list-message").textContent=error.message}})();
+</script></body></html>
